@@ -1,0 +1,17 @@
+# Deliberately broken input, to show how `adsb-decode` behaves when the data
+# is not what it expects. Run it with --strict to get exit status 1.
+#
+# 1. frame is truncated: 26 hex digits instead of 28
+8D4840D6202CC371C32CE05760
+#
+# 2. frame is not hexadecimal
+ZZ4840D6202CC371C32CE0576098
+#
+# 3. frame is well-formed but one bit is wrong, so the CRC remainder is 0x10
+8D4CA251204994B1C36E60A5343D
+#
+# 4. a short downlink format stuffed into a long frame
+2000171806A98300000000000000
+#
+# 5. a line that is fine, to show the run continues past the errors above
+8D4840D6202CC371C32CE0576098

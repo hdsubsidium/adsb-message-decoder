@@ -1,0 +1,37 @@
+# Sample Mode S / ADS-B message list for `adsb-decode`.
+#
+# Format:  [timestamp] <hex frame>   [# trailing comment]
+# The timestamp is optional and only used to decide which frame of an even/odd
+# position pair is the most recent one. It is a Unix time in seconds.
+#
+# Every frame below is a public, documented example from
+#   Junzi Sun, "The 1090 MHz Riddle", 2nd edition (TU Delft OPEN, 2021),
+#   https://mode-s.org/1090mhz/
+# Nothing here was received over the air: the decoder replays text only.
+
+# --- aircraft identification (TC 4) -----------------------------------------
+1457996398.0 8D4840D6202CC371C32CE0576098   # KLM1023, ICAO 4840D6, category 0
+
+# --- airborne position, barometric altitude (TC 11) -------------------------
+# The even frame is the newer one, so its latitude is the one reported:
+# 52.2572 N, 3.91937 E at 38000 ft.
+1457996400.0 8D40621D58C386435CC412692AD6   # odd frame
+1457996402.0 8D40621D58C382D690C8AC2863A7   # even frame (newer)
+
+# --- airborne velocity (TC 19) ----------------------------------------------
+1457996404.0 8D485020994409940838175B284F   # 159.2 kt ground speed, -832 ft/min
+1457996406.0 8DA05F219B06B6AF189400CBC33F   # 375 kt true airspeed, subtype 3
+
+# --- surface position at Schiphol (TC 7) ------------------------------------
+# Needs --ref (the airport position) to resolve the quarter-globe ambiguity.
+1457996408.0 8C4841753AAB238733C8CD4020B1   # even frame
+1457996410.0 8C4841753A8A35323FAEBDAC702D   # odd frame (newer)
+1457996412.0 8C4841753A9A153237AEF0F275BE   # 17 kt, ground track 92.8 deg
+
+# --- Mode S surveillance replies --------------------------------------------
+2000171806A983                              # DF 4 altitude reply, 36000 ft
+2A00516D492B80                              # DF 5 identity reply, squawk 0356
+A0001838CA380031440000F24177                # DF 20 Comm-B, address from parity
+# Constructed frame (not from the book): the same transponder's all-call
+# reply with interrogator identifier 0 overlaid on the parity field.
+5D4840D6F8740F                              # DF 11 all-call reply

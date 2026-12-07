@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install the project
+        run: uv sync --locked --python ${{ matrix.python-version }}
+
+      - name: Run the test suite
+        run: uv run --python ${{ matrix.python-version }} pytest -q
+
+      - name: Decode the bundled sample
+        run: uv run --python ${{ matrix.python-version }} adsb-decode --quiet
+
+      - name: Decode the bundled sample with a reference position
+        run: uv run --python ${{ matrix.python-version }} adsb-decode --ref 51.990,4.375 --quiet
+
+      - name: Strict mode must reject the malformed sample
+        run: |
+          if uv run --python ${{ matrix.python-version }} adsb-decode \
+              src/adsb_decoder/data/malformed_messages.txt --strict; then
+            echo "strict mode should have returned a non-zero status"
+            exit 1
+          fi

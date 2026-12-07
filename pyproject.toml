@@ -1,0 +1,34 @@
+[project]
+name = "adsb-message-decoder"
+version = "0.1.0"
+description = "Educational offline decoder for Mode S and ADS-B extended squitter messages"
+readme = "README.md"
+authors = [{ name = "Cem C." }]
+requires-python = ">=3.12"
+license = "MIT"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.scripts]
+adsb-decode = "adsb_decoder.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.uv.build-backend]
+module-name = "adsb_decoder"
